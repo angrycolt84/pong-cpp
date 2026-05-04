@@ -16,7 +16,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(SFML)
 
-add_executable(pong MACOSX_BUNDLE src/pong.cpp src/Bat.cpp)
+add_executable(pong MACOSX_BUNDLE src/pong.cpp src/Bat.cpp src/Ball.cpp)
 
 target_link_libraries(pong PRIVATE
     SFML::Graphics
@@ -31,10 +31,6 @@ set_target_properties(pong PROPERTIES
 )
 
 add_custom_command(TARGET pong POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E echo
-        "Copying font to: $<TARGET_FILE_DIR:pong>/fonts/DS-DIGIT.ttf"
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-        $<TARGET_FILE_DIR:pong>/fonts
     COMMAND ${CMAKE_COMMAND} -E copy
         ${CMAKE_SOURCE_DIR}/src/fonts/DS-DIGIT.ttf
         $<TARGET_FILE_DIR:pong>/fonts/DS-DIGIT.ttf
